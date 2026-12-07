@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Online Java Quiz</title>
+</head>
+<body>
+
+<h2>Java Online Quiz</h2>
+
+<div th:each="q, stat : ${questions}">
+
+    <h3>
+        Q.<span th:text="${stat.count}"></span>
+        <span th:text="${q.questionText}"></span>
+    </h3>
+
+    <label>
+        <input type="radio"
+               th:name="${'answer_' + q.id}"
+               value="A">
+        <span th:text="${q.optionA}"></span>
+    </label>
+
+    <br>
+
+    <label>
+        <input type="radio"
+               th:name="${'answer_' + q.id}"
+               value="B">
+        <span th:text="${q.optionB}"></span>
+    </label>
+
+    <br>
+
+    <label>
+        <input type="radio"
+               th:name="${'answer_' + q.id}"
+               value="C">
+        <span th:text="${q.optionC}"></span>
+    </label>
+
+    <br>
+
+    <label>
+        <input type="radio"
+               th:name="${'answer_' + q.id}"
+               value="D">
+        <span th:text="${q.optionD}"></span>
+    </label>
+
+    <hr>
+
+</div>
+
+</body>
+</html>
